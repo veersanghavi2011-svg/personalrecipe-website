@@ -1,0 +1,44 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f9f5;
+  color: #222222;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+h1 {
+  color: #2d6a4f;
+}
+
+h2 {
+  color: #40916c;
+  margin-top: 30px;
+}
+
+img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  display: block;
+  margin: 20px 0;
+  border-radius: 6px;
+}
+
+ul, ol {
+  background-color: #ffffff;
+  padding: 20px 40px;
+  border: 1px solid #d8e2dc;
+  border-radius: 6px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 14px;
+  color: #666666;
+}recipe
