@@ -3,36 +3,349 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Homemade Guacamole</title>
+  <title>Simple Plant-Based Recipes</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>Homemade Guacamole</h1>
-  <p>A quick, fresh snack that takes less than 10 minutes to make.</p>
+  <!-- HOMEPAGE VIEW -->
+  <div id="home-view">
+    <header>
+      <h1>Quick Plant-Based Recipes</h1>
+      <p>Click on a dish below or filter by category to find something delicious.</p>
+    </header>
 
-  <img src="https://images.unsplash.com/photo-1604542031658-5799ca5d7936?auto=format&fit=crop&w=600&q=80" alt="Bowl of homemade guacamole">
+    <!-- Category Filter Buttons -->
+    <div class="filter-container">
+      <button class="filter-btn active" onclick="filterCategory('all')">All</button>
+      <button class="filter-btn" onclick="filterCategory('breakfast')">Breakfast</button>
+      <button class="filter-btn" onclick="filterCategory('snack')">Snacks</button>
+      <button class="filter-btn" onclick="filterCategory('lunch')">Lunch & Meals</button>
+    </div>
 
-  <h2>Ingredients</h2>
-  <ul>
-    <li>3 ripe avocados</li>
-    <li>1 lime, juiced</li>
-    <li>1/2 teaspoon salt</li>
-    <li>1/2 cup diced onion</li>
-    <li>3 tablespoons fresh cilantro, chopped</li>
-    <li>2 Roma tomatoes, diced</li>
-  </ul>
+    <input type="text" id="searchBar" onkeyup="searchCards()" placeholder="Search recipes...">
 
-  <h2>Instructions</h2>
-  <ol>
-    <li>Cut the avocados in half, remove the pits, and scoop the flesh into a medium bowl.</li>
-    <li>Mash the avocados with a fork until mostly smooth, leaving a few small chunks.</li>
-    <li>Stir in the lime juice and salt.</li>
-    <li>Fold in the diced onion, chopped cilantro, and tomatoes until everything is evenly mixed.</li>
-    <li>Taste and add extra salt or lime juice if needed, then serve with tortilla chips.</li>
-  </ol>
+    <div class="grid">
+      <!-- Breakfast -->
+      <div class="card" data-category="breakfast" onclick="openRecipe('oatmeal')">
+        <h3>Peanut Butter Banana Oatmeal</h3>
+        <p class="tag">Breakfast • 5 mins</p>
+      </div>
 
-  <p class="footer">Prep time: 10 minutes</p>
+      <div class="card" data-category="breakfast" onclick="openRecipe('overnightOats')">
+        <h3>Spiced Apple Overnight Oats</h3>
+        <p class="tag">Breakfast • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="breakfast" onclick="openRecipe('acaiBowl')">
+        <h3>Berry Acai Bowl</h3>
+        <p class="tag">Breakfast • 10 mins</p>
+      </div>
+
+      <!-- Snacks -->
+      <div class="card" data-category="snack" onclick="openRecipe('guacamole')">
+        <h3>Homemade Guacamole</h3>
+        <p class="tag">Snack • 10 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('pico')">
+        <h3>Fresh Pico de Gallo</h3>
+        <p class="tag">Snack • 10 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('toast')">
+        <h3>Simple Avocado Toast</h3>
+        <p class="tag">Snack • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('smoothie')">
+        <h3>Berry Green Smoothie</h3>
+        <p class="tag">Snack • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('pudding')">
+        <h3>Maple Cinnamon Chia Pudding</h3>
+        <p class="tag">Snack • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('mangoChia')">
+        <h3>Mango Chia Pudding</h3>
+        <p class="tag">Snack • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('bites')">
+        <h3>PB Energy Bites</h3>
+        <p class="tag">Snack • 10 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('hummus')">
+        <h3>Classic Garlic Hummus</h3>
+        <p class="tag">Snack • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('riceCake')">
+        <h3>PB Banana Rice Cake</h3>
+        <p class="tag">Snack • 3 mins</p>
+      </div>
+
+      <div class="card" data-category="snack" onclick="openRecipe('cucumberSalad')">
+        <h3>Cucumber Tomato Salad</h3>
+        <p class="tag">Snack • 10 mins</p>
+      </div>
+
+      <!-- Lunch & Meals -->
+      <div class="card" data-category="lunch" onclick="openRecipe('chickpeas')">
+        <h3>Crispy Roasted Chickpeas</h3>
+        <p class="tag">Lunch • 25 mins</p>
+      </div>
+
+      <div class="card" data-category="lunch" onclick="openRecipe('wrap')">
+        <h3>Hummus Veggie Wrap</h3>
+        <p class="tag">Lunch • 5 mins</p>
+      </div>
+
+      <div class="card" data-category="lunch" onclick="openRecipe('salad')">
+        <h3>Fresh Fruit Salad</h3>
+        <p class="tag">Lunch • 10 mins</p>
+      </div>
+
+      <div class="card" data-category="lunch" onclick="openRecipe('beanTacos')">
+        <h3>Quick Black Bean Tacos</h3>
+        <p class="tag">Lunch • 15 mins</p>
+      </div>
+
+      <div class="card" data-category="lunch" onclick="openRecipe('chickpeaSandwich')">
+        <h3>Smashed Chickpea Sandwich</h3>
+        <p class="tag">Lunch • 10 mins</p>
+      </div>
+
+      <div class="card" data-category="lunch" onclick="openRecipe('sweetPotatoes')">
+        <h3>Roasted Sweet Potatoes</h3>
+        <p class="tag">Lunch • 25 mins</p>
+      </div>
+
+      <div class="card" data-category="lunch" onclick="openRecipe('quinoaSalad')">
+        <h3>Lemon Herb Quinoa Salad</h3>
+        <p class="tag">Lunch • 15 mins</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INDIVIDUAL RECIPE VIEW -->
+  <div id="recipe-view" style="display: none;">
+    <button class="back-btn" onclick="goHome()">← Back to All Recipes</button>
+    
+    <div class="recipe-box">
+      <h2 id="recipe-title"></h2>
+      <p class="time" id="recipe-time"></p>
+      
+      <h3>Ingredients</h3>
+      <ul id="recipe-ingredients"></ul>
+
+      <h3>Instructions</h3>
+      <ol id="recipe-steps"></ol>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Plant-Based Recipes</p>
+  </footer>
+
+  <script>
+    const recipes = {
+      guacamole: {
+        title: "Homemade Guacamole",
+        time: "Prep time: 10 minutes",
+        ingredients: ["3 ripe avocados", "1 lime, juiced", "1/2 teaspoon salt", "1/2 cup diced onion", "2 Roma tomatoes, diced"],
+        steps: ["Cut avocados in half, remove pits, and scoop into a bowl.", "Mash with a fork until mostly smooth.", "Stir in lime juice and salt.", "Fold in diced onion and tomatoes, then serve with chips."]
+      },
+      pico: {
+        title: "Fresh Pico de Gallo",
+        time: "Prep time: 10 minutes",
+        ingredients: ["4 Roma tomatoes, diced", "1/2 white onion, finely chopped", "1/2 cup fresh cilantro, chopped", "1 lime, juiced", "1/2 teaspoon salt"],
+        steps: ["Add diced tomatoes, onion, and cilantro to a bowl.", "Squeeze fresh lime juice over the top and sprinkle with salt.", "Stir everything together well.", "Let sit for 10 minutes before serving."]
+      },
+      toast: {
+        title: "Simple Avocado Toast",
+        time: "Prep time: 5 minutes",
+        ingredients: ["2 slices sourdough or whole wheat bread", "1 ripe avocado", "Pinch of salt and black pepper", "Squeeze of lemon juice"],
+        steps: ["Toast the bread slices until golden and crisp.", "Mash the avocado in a small bowl with lemon juice, salt, and pepper.", "Spread the mashed avocado evenly onto the warm toast."]
+      },
+      oatmeal: {
+        title: "Peanut Butter Banana Oatmeal",
+        time: "Prep time: 5 minutes",
+        ingredients: ["1/2 cup rolled oats", "1 cup almond milk or water", "1 tablespoon peanut butter", "1 banana, sliced"],
+        steps: ["Cook oats in milk on the stove for 5 minutes until thickened.", "Pour into a bowl and swirl in the peanut butter.", "Top with sliced bananas and serve warm."]
+      },
+      smoothie: {
+        title: "Berry Green Smoothie",
+        time: "Prep time: 5 minutes",
+        ingredients: ["1 cup fresh spinach", "1 frozen banana", "1 cup frozen mixed berries", "1 cup oat milk"],
+        steps: ["Add all ingredients into a blender.", "Blend on high for 45 seconds until completely smooth.", "Pour into a glass and enjoy immediately."]
+      },
+      chickpeas: {
+        title: "Crispy Roasted Chickpeas",
+        time: "Prep time: 25 minutes",
+        ingredients: ["1 can chickpeas, rinsed and dried", "1 tablespoon olive oil", "1/2 teaspoon salt", "1/2 teaspoon cumin"],
+        steps: ["Preheat oven to 400°F.", "Pat chickpeas completely dry with a paper towel.", "Toss with olive oil, salt, and cumin on a baking sheet.", "Roast for 20 minutes until crunchy."]
+      },
+      wrap: {
+        title: "Easy Hummus Veggie Wrap",
+        time: "Prep time: 5 minutes",
+        ingredients: ["1 large tortilla wrap", "3 tablespoons hummus", "Sliced cucumbers", "Handful of spinach and shredded carrots"],
+        steps: ["Lay the tortilla flat and spread hummus across the center.", "Layer on the spinach, cucumbers, and carrots.", "Roll up tightly like a burrito and slice in half."]
+      },
+      pudding: {
+        title: "Maple Cinnamon Chia Pudding",
+        time: "Prep time: 5 minutes (+ chilling)",
+        ingredients: ["3 tablespoons chia seeds", "3/4 cup plant milk", "1 teaspoon maple syrup", "1/4 teaspoon cinnamon"],
+        steps: ["Add all ingredients to a mason jar or bowl.", "Whisk or shake well so there are no clumps.", "Refrigerate for at least 2 hours or overnight until thick."]
+      },
+      bites: {
+        title: "Peanut Butter Energy Bites",
+        time: "Prep time: 10 minutes",
+        ingredients: ["1 cup rolled oats", "1/2 cup peanut butter", "1/3 cup maple syrup", "Pinch of salt"],
+        steps: ["Stir all ingredients together in a medium bowl until well combined.", "Roll the mixture into small bite-sized balls.", "Chill in the fridge for 30 minutes to firm up."]
+      },
+      salad: {
+        title: "Fresh Fruit Salad",
+        time: "Prep time: 10 minutes",
+        ingredients: ["1 cup strawberries, sliced", "2 kiwis, peeled and diced", "1 cup blueberries", "Fresh mint leaves, chopped"],
+        steps: ["Wash and chop all fruit into bite-sized pieces.", "Toss gently together in a large bowl.", "Garnish with chopped fresh mint and serve cold."]
+      },
+      overnightOats: {
+        title: "Spiced Apple Overnight Oats",
+        time: "Prep time: 5 minutes (+ chilling)",
+        ingredients: ["1/2 cup rolled oats", "1/2 cup plant milk", "1/2 apple, diced", "1/4 tsp cinnamon", "1 tsp maple syrup"],
+        steps: ["Combine all ingredients in a jar or container.", "Stir well to mix the cinnamon and maple syrup.", "Cover and refrigerate overnight (at least 4 hours) before eating."]
+      },
+      acaiBowl: {
+        title: "Berry Acai Bowl",
+        time: "Prep time: 10 minutes",
+        ingredients: ["1 frozen acai packet", "1 frozen banana", "1/2 cup almond milk", "Fresh berries and granola for topping"],
+        steps: ["Blend the acai packet, frozen banana, and almond milk until thick and smooth.", "Pour into a bowl.", "Top with fresh berries and your favorite plant-based granola."]
+      },
+      mangoChia: {
+        title: "Mango Chia Pudding",
+        time: "Prep time: 5 minutes (+ chilling)",
+        ingredients: ["3 tbsp chia seeds", "3/4 cup coconut milk", "1/2 cup diced fresh mango"],
+        steps: ["Mix chia seeds and coconut milk in a small bowl or jar.", "Let sit for 10 minutes, stir again to prevent clumps, then chill for 2 hours.", "Top with diced fresh mango before serving."]
+      },
+      hummus: {
+        title: "Classic Garlic Hummus",
+        time: "Prep time: 5 minutes",
+        ingredients: ["1 can chickpeas, rinsed", "1 clove garlic, minced", "2 tbsp tahini", "2 tbsp lemon juice", "1 tbsp olive oil"],
+        steps: ["Add all ingredients to a food processor or blender.", "Blend until completely smooth and creamy.", "Serve with carrot sticks, cucumber slices, or pita bread."]
+      },
+      riceCake: {
+        title: "PB Banana Rice Cake",
+        time: "Prep time: 3 minutes",
+        ingredients: ["1 plain or brown rice cake", "1 tbsp peanut butter", "1/2 banana, sliced", "Pinch of cinnamon"],
+        steps: ["Spread peanut butter evenly over the rice cake.", "Arrange banana slices neatly on top.", "Sprinkle with a tiny pinch of cinnamon."]
+      },
+      cucumberSalad: {
+        title: "Cucumber Tomato Salad",
+        time: "Prep time: 10 minutes",
+        ingredients: ["1 large cucumber, sliced", "1 cup cherry tomatoes, halved", "1 tbsp olive oil", "1 tbsp lemon juice", "Salt and pepper"],
+        steps: ["Combine sliced cucumbers and halved cherry tomatoes in a bowl.", "Drizzle with olive oil and lemon juice.", "Season with salt and pepper, toss gently, and serve."]
+      },
+      beanTacos: {
+        title: "Quick Black Bean Tacos",
+        time: "Prep time: 15 minutes",
+        ingredients: ["1 can black beans, rinsed", "1 tsp taco seasoning", "3 small corn tortillas", "Diced avocado and salsa"],
+        steps: ["Warm black beans in a pan over medium heat with taco seasoning for 5 minutes.", "Warm the corn tortillas on a dry skillet.", "Fill tortillas with seasoned beans, avocado, and salsa."]
+      },
+      chickpeaSandwich: {
+        title: "Smashed Chickpea Salad Sandwich",
+        time: "Prep time: 10 minutes",
+        ingredients: ["1 can chickpeas, rinsed", "2 tbsp vegan mayo or mashed avocado", "1 tsp mustard", "2 slices whole wheat bread", "Lettuce"],
+        steps: ["Mash the chickpeas in a bowl with a fork until chunky-smooth.", "Mix in the vegan mayo, mustard, salt, and pepper.", "Scoop onto bread with lettuce and make a sandwich."]
+      },
+      sweetPotatoes: {
+        title: "Roasted Sweet Potatoes",
+        time: "Prep time: 25 minutes",
+        ingredients: ["1 large sweet potato, cubed", "1 tbsp olive oil", "1/2 tsp garlic powder", "1/2 tsp salt"],
+        steps: ["Preheat oven to 400°F.", "Toss sweet potato cubes with olive oil, garlic powder, and salt on a baking sheet.", "Roast for 20-25 minutes until tender and slightly crispy."]
+      },
+      quinoaSalad: {
+        title: "Lemon Herb Quinoa Salad",
+        time: "Prep time: 15 minutes",
+        ingredients: ["1 cup cooked quinoa", "1/4 cup diced cucumber", "1/4 cup cherry tomatoes", "1 tbsp lemon juice", "1 tbsp olive oil"],
+        steps: ["Cook quinoa according to package instructions and let cool slightly.", "Toss with diced cucumber, cherry tomatoes, olive oil, and lemon juice.", "Season with salt to taste and serve chilled or warm."]
+      }
+    };
+
+    let currentCategory = 'all';
+
+    function filterCategory(category) {
+      currentCategory = category;
+
+      let buttons = document.getElementsByClassName('filter-btn');
+      for (let btn of buttons) {
+        btn.classList.remove('active');
+        if (btn.innerText.toLowerCase().includes(category) || (category === 'all' && btn.innerText === 'All')) {
+          btn.classList.add('active');
+        }
+      }
+
+      applyFilters();
+    }
+
+    function searchCards() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let input = document.getElementById('searchBar').value.toLowerCase();
+      let cards = document.getElementsByClassName('card');
+
+      for (let i = 0; i < cards.length; i++) {
+        let card = cards[i];
+        let category = card.getAttribute('data-category');
+        let text = card.innerText.toLowerCase();
+
+        let matchesCategory = (currentCategory === 'all' || category === currentCategory);
+        let matchesSearch = text.includes(input);
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      }
+    }
+
+    function openRecipe(id) {
+      const data = recipes[id];
+      document.getElementById('recipe-title').innerText = data.title;
+      document.getElementById('recipe-time').innerText = data.time;
+
+      const ingList = document.getElementById('recipe-ingredients');
+      ingList.innerHTML = '';
+      data.ingredients.forEach(item => {
+        const li = document.createElement('li');
+        li.innerText = item;
+        ingList.appendChild(li);
+      });
+
+      const stepList = document.getElementById('recipe-steps');
+      stepList.innerHTML = '';
+      data.steps.forEach(step => {
+        const li = document.createElement('li');
+        li.innerText = step;
+        stepList.appendChild(li);
+      });
+
+      document.getElementById('home-view').style.display = 'none';
+      document.getElementById('recipe-view').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      document.getElementById('recipe-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+    }
+  </script>
 
 </body>
 </html>
